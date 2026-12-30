@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FinSight – Personal Finance & Analytics Dashboard
 
 FinSight is a frontend financial dashboard designed to organize financial information and present it through interactive charts, summary cards, and structured tables.
@@ -55,3 +56,7 @@ FinSight is a functional frontend portfolio demonstration. It uses illustrative 
 ## Author
 
 Muthyala Vithessh
+=======
+# FinSight
+A personal finance and analytics dashboard built with React.js.
+>>>>>>> origin/main
