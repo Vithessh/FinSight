@@ -1,0 +1,27 @@
+.management-heading { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+.management-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.management-button { border:1px solid #e1e6ef; border-radius:8px; padding:9px 13px; background:white; color:#243b67; font:inherit; font-size:13px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+.management-button.primary { background:#243b67; color:white; border-color:#243b67; }
+.management-button.danger { color:#b54040; }
+.management-button:disabled { opacity:.55; cursor:not-allowed; }
+.management-button:focus-visible,.management-form input:focus-visible,.management-form select:focus-visible,.management-filters select:focus-visible { outline:2px solid #6685bb; outline-offset:2px; }
+.management-form { background:white; padding:22px; margin-bottom:24px; border:1px solid #edf0f5; border-radius:13px; }
+.management-form h2 { font-size:17px; margin:0 0 16px; }
+.management-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+.management-field { min-width:0; display:flex; flex-direction:column; gap:7px; font-size:13px; color:#526078; font-weight:600; }
+.management-field input,.management-field select,.management-filters select { background:#fff; color:#172033; border:1px solid #e1e6ef; padding:10px 12px; min-height:40px; min-width:0; border-radius:8px; font:inherit; font-weight:400; font-size:13px; }
+.management-form p,.management-empty { color:#68758a; font-size:13px; line-height:1.5; }
+.management-empty { text-align:center; padding:26px 12px; }
+.management-message { color:#16865c; background:#e7f7ef; padding:11px 13px; border-radius:8px; margin-bottom:14px; font-size:13px; overflow-wrap:anywhere; }
+.management-message.error { color:#9e3333; background:#fff0f0; }
+.management-filters { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 20px; }
+.management-filters .transaction-search,.management-filters .customer-search { margin-bottom:0; flex:1 1 230px; }
+.management-row-actions { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+.management-row-actions .management-button { font-size:12px; padding:6px 8px; }
+.transaction-status.cancelled { background:#eef1f6; color:#627086; }
+.account-card .management-button { font-size:12px; background:#ffffff20; color:white; border-color:#ffffff70; }
+.account-card .management-button.danger { color:#fff; }
+.account-card .management-actions { margin-top:16px; }
+.account-card h3,.wallet-stat h2 { overflow-wrap:anywhere; }
+@media(max-width:850px){ .management-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:540px){ .management-grid{grid-template-columns:1fr;} .management-actions { width:100%; } }

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 
 import {
   ResponsiveContainer,
@@ -22,11 +23,19 @@ import {
 import './Analytics.css';
 
 import {
-  financialData,
-  financialSummary
-} from './data/financialData';
+  analyzeLedger, dateInTimezone, formatDate, formatMinor, formatChartAxis,
+  minor, marginBasisPoints, formatScaled
+} from './lib/finance';
 
-function Analytics() {
+function Analytics({ data }) {
+  const [monthCount, setMonthCount] = useState(12);
+  const today = dateInTimezone(data.preferences?.timezone ?? 'Asia/Kolkata');
+  const { bounds, current: financialSummary, series: financialData, expenses } =
+    analyzeLedger(data.transactions, data.categories, monthCount, today);
+  const margin = marginBasisPoints(financialSummary);
+  const positiveMonths = financialData.filter((row) => minor(row.profitMinor) > 0n).length;
+  const activeMonths = financialData.filter((row) => row.count > 0).length;
+  const topExpense = expenses[0];
   return (
     <section className="analytics-page">
 
@@ -37,14 +46,14 @@ function Analytics() {
           <p>Monitor your income, expenses and profitability.</p>
         </div>
 
-        <select className="analytics-filter" defaultValue="year">
-          <option value="year">Last 12 months</option>
-          <option value="six">Last 6 months</option>
+        <select className="analytics-filter" aria-label="Analytics period" value={monthCount} onChange={(event) => setMonthCount(Number(event.target.value))}>
+          <option value={12}>Last 12 months</option>
+          <option value={6}>Last 6 months</option>
         </select>
       </div>
 
       <div className="analytics-demo">
-        Illustrative financial data · Figures are for demonstration only.
+        Completed transactions · {formatDate(bounds.start)} to {formatDate(bounds.end)} · INR
       </div>
 
       <div className="analytics-stats">
@@ -56,8 +65,8 @@ function Analytics() {
               <TrendingUp size={19} />
             </div>
           </div>
-          <h2>₹{financialSummary.totalIncome.toLocaleString('en-IN')}</h2>
-          <span className="analytics-positive">Income generated</span>
+          <h2>{formatMinor(financialSummary.totalIncome)}</h2>
+          <span className="analytics-positive">Recorded income</span>
         </div>
 
         <div className="analytics-card">
@@ -67,8 +76,8 @@ function Analytics() {
               <TrendingDown size={19} />
             </div>
           </div>
-          <h2>₹{financialSummary.totalExpenses.toLocaleString('en-IN')}</h2>
-          <span className="analytics-neutral">Operating expenditure</span>
+          <h2>{formatMinor(financialSummary.totalExpenses)}</h2>
+          <span className="analytics-neutral">Recorded expenses</span>
         </div>
 
         <div className="analytics-card">
@@ -78,8 +87,8 @@ function Analytics() {
               <IndianRupee size={19} />
             </div>
           </div>
-          <h2>₹{financialSummary.netProfit.toLocaleString('en-IN')}</h2>
-          <span className="analytics-positive">Income after expenses</span>
+          <h2>{formatMinor(financialSummary.netProfit)}</h2>
+          <span className="analytics-neutral">Income after expenses</span>
         </div>
 
       </div>
@@ -95,6 +104,7 @@ function Analytics() {
           </div>
 
           <div className="analytics-chart">
+            {financialSummary.count === 0 ? <div className="analytics-empty">No completed transactions in this period.</div> :
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={financialData} barGap={5}>
                 <CartesianGrid
@@ -112,12 +122,11 @@ function Analytics() {
                   axisLine={false}
                   tickLine={false}
                   tick={{ fill: '#8992a5', fontSize: 11 }}
+                  tickFormatter={formatChartAxis}
                 />
-                <Tooltip
-                  formatter={(value) =>
-                    `₹${value.toLocaleString('en-IN')}`
-                  }
-                />
+                <Tooltip formatter={(_value, _name, item) => formatMinor(
+                  item.payload[item.dataKey + 'Minor']
+                )} />
                 <Legend />
                 <Bar
                   dataKey="income"
@@ -132,7 +141,7 @@ function Analytics() {
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer>}
           </div>
         </div>
 
@@ -140,11 +149,12 @@ function Analytics() {
           <div className="analytics-panel-heading">
             <div>
               <h3>Monthly Profit Trend</h3>
-              <p>Profit growth throughout the year</p>
+              <p>Monthly income less expenses</p>
             </div>
           </div>
 
           <div className="analytics-chart">
+            {financialSummary.count === 0 ? <div className="analytics-empty">No completed transactions in this period.</div> :
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={financialData}>
                 <CartesianGrid
@@ -162,12 +172,11 @@ function Analytics() {
                   axisLine={false}
                   tickLine={false}
                   tick={{ fill: '#8992a5', fontSize: 11 }}
+                  tickFormatter={formatChartAxis}
                 />
-                <Tooltip
-                  formatter={(value) =>
-                    `₹${value.toLocaleString('en-IN')}`
-                  }
-                />
+                <Tooltip formatter={(_value, _name, item) => formatMinor(
+                  item.payload[item.dataKey + 'Minor']
+                )} />
                 <Line
                   type="monotone"
                   dataKey="profit"
@@ -178,7 +187,7 @@ function Analytics() {
                   activeDot={{ r: 6 }}
                 />
               </LineChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer>}
           </div>
         </div>
 
@@ -191,7 +200,7 @@ function Analytics() {
           </div>
           <div>
             <h3>Financial Insights</h3>
-            <p>Observations from the illustrative data</p>
+            <p>Calculated from completed records in the selected period</p>
           </div>
         </div>
 
@@ -199,24 +208,24 @@ function Analytics() {
           <div className="insight-item">
             <span className="insight-dot green-dot" />
             <div>
-              <strong>Positive profitability</strong>
-              <p>Income exceeds expenses across all 12 displayed months.</p>
+              <strong>{financialSummary.netProfit > 0n ? 'Positive net income' : financialSummary.netProfit < 0n ? 'Net loss' : 'Break-even'}</strong>
+              <p>{financialSummary.count === 0 ? 'No completed records yet.' : margin === null ? 'Profit margin is undefined without income.' : 'Net profit margin is ' + formatScaled(margin) + '%.'}</p>
             </div>
           </div>
 
           <div className="insight-item">
             <span className="insight-dot purple-dot" />
             <div>
-              <strong>Growing income trend</strong>
-              <p>Monthly income increases from January through December.</p>
+              <strong>Profitable months</strong>
+              <p>{activeMonths === 0 ? 'Record transactions to see this comparison.' : positiveMonths + ' of ' + activeMonths + ' months with activity had positive net income.'}</p>
             </div>
           </div>
 
           <div className="insight-item">
             <span className="insight-dot orange-dot" />
             <div>
-              <strong>Monitor expenditure</strong>
-              <p>Review spending regularly to maintain profitability.</p>
+              <strong>Leading expense category</strong>
+              <p>{topExpense ? topExpense.name + ' accounts for ' + topExpense.percentage + '% of completed expenses (' + formatMinor(topExpense.amountMinor) + ').' : 'No completed expenses in this period.'}</p>
             </div>
           </div>
         </div>

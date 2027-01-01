@@ -270,3 +270,6 @@
     height: 240px;
   }
 }
+
+.analytics-empty { display: grid; place-items: center; height: 100%; text-align: center; color: #9298a9; font-size: 12px; }
+.analytics-card h2 { overflow-wrap: anywhere; }
