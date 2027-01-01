@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Runtime environment only; examples contain placeholders.
+.env
+.env.*
+!.env.example

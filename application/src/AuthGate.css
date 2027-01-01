@@ -1,0 +1,36 @@
+.auth-page {
+  color-scheme: light;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #f4f6fa;
+  padding: 24px;
+  box-sizing: border-box;
+  color: #172033;
+  text-align: left;
+}
+.auth-card {
+  background: #fff;
+  width: min(100%, 420px);
+  border: 1px solid #e4e9f1;
+  border-radius: 18px;
+  padding: clamp(22px, 5vw, 38px);
+  box-sizing: border-box;
+  box-shadow: 0 12px 40px rgba(36, 59, 103, 0.06);
+}
+.auth-brand { display: flex; gap: 10px; align-items: center; font-size: 17px; font-weight: 600; }
+.auth-brand span { background: #243b67; color: white; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; }
+.auth-card h1 { font-size: 27px; line-height: 1.2; letter-spacing: -0.5px; margin: 24px 0 8px; color: #172033; font-weight: 650; }
+.auth-subtitle { font-size: 14px; line-height: 1.5; color: #65728a; margin: 0 0 24px; }
+.auth-card form { display: grid; gap: 16px; }
+.auth-card label { display: grid; gap: 6px; font-size: 13px; color: #526078; font-weight: 600; }
+.auth-card input { font: inherit; color: #172033; border: 1px solid #d7dfe9; border-radius: 8px; padding: 11px 12px; background: white; }
+.auth-card input:focus-visible, .auth-card button:focus-visible { outline: 2px solid #315b9a; outline-offset: 2px; }
+.auth-button { width: 100%; border: 0; background: #243b67; color: white; padding: 12px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.auth-button:disabled, .auth-options button:disabled { opacity: .6; cursor: not-allowed; }
+.auth-options { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 18px; }
+.auth-options button { background: transparent; border: 0; color: #315b9a; font-size: 13px; cursor: pointer; padding: 4px 0; }
+.auth-message { font-size: 13px; line-height: 1.5; padding: 10px 12px; border-radius: 8px; margin: 12px 0; }
+.auth-message.error, .auth-session-error { background: #fff1f0; color: #9b3030; }
+.auth-session-error { padding: 10px; font-size: 14px; margin: 0; }
+.auth-message.success { background: #eaf8f0; color: #23623e; }
